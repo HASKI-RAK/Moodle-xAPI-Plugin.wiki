@@ -1349,8 +1349,95 @@ The system throws the event as soon the Button is clicked. The user however can 
     }
   },
 ```
-
+### User clicked on book-activity inside of a course
 '\mod_book\event\course_module_viewed' => 'mod_book\course_module_viewed',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/book/view.php?id=12",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/book",
+        "name": {
+          "en": "hello"
+        },
+        "description": {
+          "en": "the module book of the course"
+        }
+      }
+    },
+    "timestamp": "2023-08-11T13:49:25+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_book\\event\\course_module_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_book\\course_module_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
   
 
