@@ -1,5 +1,5 @@
 In the following i want to describe all implemented Moodle events in this Plugin.
-It begins with a small Heading, followed by the event, a short description how the event is generated with a Moodle-Url and lastly with the resulting xAPI-Statement. 
+It begins with a small **Heading**, followed by the **Moodle-Event**, a short **description** how the event is generated with a **Moodle-Url** and lastly with the resulting **xAPI-Statement**. 
 
 // Core.
 
