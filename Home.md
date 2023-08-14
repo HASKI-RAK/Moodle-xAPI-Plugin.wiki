@@ -185,8 +185,99 @@ This event occurs by either clicking on the "Done"-Button or if the system chang
 '\core\event\course_resources_list_viewed' => 'core\course_resources_list_viewed',
 
 '\core\event\courses_searched' => 'core\courses_searched',
-
+### User looks at his Grades of a single Course
 '\core\event\course_user_report_viewed' => 'core\course_user_report_viewed',
+User clicks on his Avatar (top right), selects "Grades" and clicks on a course to see the Grades to a specific course.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/user.php?mode=grade&id=3&user=7",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/user-profile",
+        "name": {
+          "en": "course user report"
+        },
+        "description": {
+          "en": "the user report for the course"
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-14T14:06:06+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\course_user_report_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\course_user_report_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 ### User clicked on a course
 '\core\event\course_viewed' => 'core\course_viewed',
 User clicked on any course from the "My courses"-Page
@@ -3993,8 +4084,85 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
   
 
 // Grade report.
-
+### User looked at his Grades listing all courses
 '\gradereport_overview\event\grade_report_viewed' => 'gradereport_overview\grade_report_viewed',
+In the User Account, click top right on the user Avatar and select "Grades".
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/grade/report/overview/index.php",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/user-profile",
+        "name": {
+          "en": "grade overview report of Dimitri Bigler"
+        },
+        "extensions": {
+          "https://moodle.org/xapi/extensions/user_id": "7",
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": null
+        },
+        "description": {
+          "en": "the grade report of the actor"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T14:03:26+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\gradereport_overview\\event\\grade_report_viewed",
+          "event_function": "\\src\\transformer\\events\\gradereport_overview\\grade_report_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
 '\gradereport_user\event\grade_report_viewed' => 'gradereport_user\grade_report_viewed',
 
