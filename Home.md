@@ -293,8 +293,103 @@ The Dashboard is always available in the Menubar.
 '\core\event\notification_viewed' => 'core\notification_viewed',
 
 '\core\event\recent_activity_viewed' => 'core\recent_activity_viewed',
-
+### Admin enrolled a User in a course and assigned a Role (student, teacher...)
 '\core\event\role_assigned' => 'core\role_assigned',
+This event is tightly tied to core\event\user_enrolment_created
+```
+ {
+    "actor": {
+      "name": "bigler student",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "6"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/assign",
+      "display": {
+        "en": "has been assigned"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/admin/roles/define.php?action=view&roleid=5",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/role",
+        "name": {
+          "en": "student role"
+        },
+        "description": {
+          "en": "the role assigned to the user in the course"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T10:24:04+01:00",
+    "context": {
+      "platform": "Moodle",
+      "instructor": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\role_assigned",
+          "event_function": "\\src\\transformer\\events\\core\\role_assigned"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
 '\core\event\role_unassigned' => 'core\role_unassigned',
 
@@ -305,8 +400,91 @@ The Dashboard is always available in the Menubar.
 '\core\event\user_created' => 'core\user_created',
 
 '\core\event\user_deleted' => 'core\user_deleted',
-
+### Admin enrolled a User in a course (Statement without Role)
 '\core\event\user_enrolment_created' => 'core\user_enrolment_created',
+This event holds only the event, that a user got enrolled in a course, but not the Role.
+```
+{
+    "actor": {
+      "name": "bigler student",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "6"
+      }
+    },
+    "verb": {
+      "id": "http://adlnet.gov/expapi/verbs/registered",
+      "display": {
+        "en": "enrolled to"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/view.php?id=3",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/lms/course",
+        "name": {
+          "en": "Kurs-2"
+        },
+        "description": {
+          "en": ""
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-14T10:24:04+01:00",
+    "context": {
+      "platform": "Moodle",
+      "instructor": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\user_enrolment_created",
+          "event_function": "\\src\\transformer\\events\\core\\user_enrolment_created"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
 '\core\event\user_enrolment_deleted' => 'core\user_enrolment_deleted',
 
@@ -1083,10 +1261,211 @@ When a user has clicked on an assignment, there are always the 2 events (course_
     }
   },
 ```
-
+### User submitted an assignment by clicking "submit"
 '\mod_assign\event\submission_confirmation_form_viewed' => 'mod_assign\submission_confirmation_form_viewed',
-
+In the Assignment-Settings there is an option "Require students to click the submit button" that needs to get turned on, to get this kind of event.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/assignment",
+        "name": {
+          "en": "Test assignment"
+        },
+        "description": {
+          "en": "the assignment activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T12:26:18+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_assign\\event\\submission_confirmation_form_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_assign\\submission_confirmation_form_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the module assign of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
+### User submits another attempt, after Teacher allowed additional attempt
 '\mod_assign\event\submission_duplicated' => 'mod_assign\submission_duplicated',
+For this event the user has to submit an initial attempt. After the submission the Tacher has to manually reopen the Assignment for this Student. Now the student can submit a second attempt that triggers this event.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/submit",
+      "display": {
+        "en": "duplicated"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/assignment",
+        "name": {
+          "en": "Test assignment"
+        },
+        "description": {
+          "en": "the assignment activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T12:49:33+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_assign\\event\\submission_duplicated",
+          "event_function": "\\src\\transformer\\events\\mod_assign\\submission_duplicated"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the module assign of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
+
 ### User clicks on Edit the submission
 '\mod_assign\event\submission_form_viewed' => 'mod_assign\submission_form_viewed',
 ```
