@@ -8,8 +8,99 @@ It begins with a small
 * **xAPI-Statement**. 
 
 // Core.
-
+### User looks at all badges of a course
 '\core\event\badge_listing_viewed' => 'core\badge_listing_viewed',
+Inside a course the clicks on "Badges" to view all available Badges. Event will only occur, if there is at least 1 Badge in a course.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080badges/view.php?type=2&id=2",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/page",
+        "name": {
+          "en": "list of badges"
+        },
+        "description": {
+          "en": "Page that lists the available badges with their description"
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-14T14:17:24+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\badge_listing_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\badge_listing_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 ### User looks at one of his badges
 '\core\event\badge_viewed' => 'core\badge_viewed',
 ```
@@ -84,12 +175,255 @@ It begins with a small
     }
   }
 ```
-
+### User looked at course category, see all courses and categories in it
 '\core\event\course_category_viewed' => 'core\course_category_viewed',
-
+I could not find the path, how a user can navigate to this url, other than directly typing it in. Admins can navigate to it. Site-Administration -> Manage courses -> settings on specific category, view... All users can generate this event thought.
+Moodle-Url = http://localhost/course/index.php?categoryid=1
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/index.php?categoryid=1",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/category",
+        "name": {
+          "en": "course category Category 1"
+        },
+        "description": {
+          "en": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-14T14:25:37+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\course_category_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\course_category_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+### User fullfills all requirements for completing the course
 '\core\event\course_completed' => 'core\course_completed',
+The Admin can create requirements that define, what is necessary to complete the course. Only if any requirements are defined and afterwards completed by users, this event will occur.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://adlnet.gov/expapi/verbs/completed",
+      "display": {
+        "en": "completed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/view.php?id=4",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/lms/course",
+        "name": {
+          "en": "Kurs 3"
+        },
+        "description": {
+          "en": ""
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-14T14:54:16+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\course_completed",
+          "event_function": "\\src\\transformer\\events\\core\\course_completed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User looked at course description
 '\core\event\course_information_viewed' => 'core\course_information_viewed',
+How to get here without direct link?
+Moodle-Url = http://localhost/course/info.php?id=3 (courseId = 3)
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/info.php?id=2",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/page",
+        "name": {
+          "en": "course info for the course Kurs-1"
+        },
+        "description": {
+          "en": ""
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-14T15:06:02+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\course_information_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\course_information_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 ### User or System updated an activity completion status
 '\core\event\course_module_completion_updated' => 'core\course_module_completion_updated',
 This event occurs by either clicking on the "Done"-Button or if the system changes the Status itself (on basis of activity settings)
@@ -4086,7 +4420,7 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
 // Grade report.
 ### User looked at his Grades listing all courses
 '\gradereport_overview\event\grade_report_viewed' => 'gradereport_overview\grade_report_viewed',
-In the User Account, click top right on the user Avatar and select "Grades".
+In the User Account, click top right on the user Avatar and select "Grades". Or inside a course click on Grades and get the summary view.
 ```
 {
     "actor": {
@@ -4163,9 +4497,100 @@ In the User Account, click top right on the user Avatar and select "Grades".
     }
   }
 ```
-
+### User looked at all Grades of a specific course
 '\gradereport_user\event\grade_report_viewed' => 'gradereport_user\grade_report_viewed',
-
+User either navigates through a course and selects "Grades". Here he can find the User report, to view all his Grades.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/grade/report/user/index.php?id=2",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/user-profile",
+        "name": {
+          "en": "grade user report of Dimitri Bigler"
+        },
+        "extensions": {
+          "https://moodle.org/xapi/extensions/user_id": "7",
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        },
+        "description": {
+          "en": "the grade report of the actor"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T14:11:56+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\gradereport_user\\event\\grade_report_viewed",
+          "event_function": "\\src\\transformer\\events\\gradereport_user\\grade_report_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
   
 
 // Group choice.
@@ -4181,8 +4606,109 @@ In the User Account, click top right on the user Avatar and select "Grades".
 '\mod_h5pactivity\event\course_module_viewed' => 'mod_h5pactivity\course_module_viewed',
 
 '\mod_h5pactivity\event\report_viewed' => 'mod_h5pactivity\report_viewed',
-
+### User has completed a sub-task inside a H5P
 '\mod_h5pactivity\event\statement_received' => 'mod_h5pactivity\statement_received',
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/receive",
+      "display": {
+        "en": "received"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/h5pactivity/grade.php?id=10&user=7",
+      "definition": {
+        "type": "http://www.tincanapi.co.uk/activitytypes/grade_classification",
+        "interactionType": "fill-in",
+        "name": {
+          "en": "statement for Adapter - leicht 1"
+        },
+        "description": {
+          "en": "the statement of the h5p activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T14:43:52+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_h5pactivity\\event\\statement_received",
+          "event_function": "\\src\\transformer\\events\\mod_h5pactivity\\statement_received"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/h5pactivity/view.php?id=10",
+            "definition": {
+              "type": "https://h5p.org/x-api/h5p-local-content-id",
+              "name": {
+                "en": "Adapter - leicht 1"
+              },
+              "description": {
+                "en": "the module h5pactivity of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+```
 
   
 
