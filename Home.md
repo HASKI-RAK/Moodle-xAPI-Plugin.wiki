@@ -515,10 +515,175 @@ This event occurs by either clicking on the "Done"-Button or if the system chang
   }
 ```
 
-
+### User looked at all resources of a specific Course
 '\core\event\course_resources_list_viewed' => 'core\course_resources_list_viewed',
-
+Moodle-Url = http://localhost/course/resources.php?id=2 (courseId = 2)
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/resources.php?id=2",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/resources",
+        "name": {
+          "en": "Kurs-1 resource list"
+        },
+        "description": {
+          "en": "the resource list of the course"
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/short-id": "kurs",
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-14T15:10:44+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\course_resources_list_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\course_resources_list_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+### User searched for courses in the search bar
 '\core\event\courses_searched' => 'core\courses_searched',
+Moodle-Url = http://localhost/course/search.php
+```
+ {
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/search",
+      "display": {
+        "en": "searched"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/search.php?q=hello&areaids=core_course-course",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/page",
+        "name": {
+          "en": "list of courses"
+        },
+        "description": {
+          "en": "the list of searched courses"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T15:12:58+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\courses_searched",
+          "event_function": "\\src\\transformer\\events\\core\\courses_searched"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 ### User looks at his Grades of a single Course
 '\core\event\course_user_report_viewed' => 'core\course_user_report_viewed',
 User clicks on his Avatar (top right), selects "Grades" and clicks on a course to see the Grades to a specific course.
@@ -614,7 +779,7 @@ User clicks on his Avatar (top right), selects "Grades" and clicks on a course t
 ```
 ### User clicked on a course
 '\core\event\course_viewed' => 'core\course_viewed',
-User clicked on any course from the "My courses"-Page
+User clicked on any course.
 ```
 {
     "actor": {
