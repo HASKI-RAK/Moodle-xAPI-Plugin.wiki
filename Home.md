@@ -608,8 +608,95 @@ moodle-url = http://localhost/user/index.php?id=2
   
 
 // Assign.
-
+### User pressed on "save changes" in the Assignment
 '\mod_assign\event\assessable_submitted' => 'mod_assign\assignment_submitted',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/submit",
+      "display": {
+        "en": "submitted"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/assignment",
+        "name": {
+          "en": "Test assignment"
+        },
+        "description": {
+          "en": "the assignment activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T09:43:11+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_assign\\event\\assessable_submitted",
+          "event_function": "\\src\\transformer\\events\\mod_assign\\assignment_submitted"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 ### User viewed instance-list of assign activity in a course
 '\mod_assign\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search) 
@@ -794,10 +881,208 @@ When a user has clicked on an assignment, there are always the 2 events (course_
     }
   }
 ```
-
+### User clicked on Assignment after Grading
 '\mod_assign\event\feedback_viewed' => 'mod_assign\feedback_viewed',
-
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/assignment",
+        "name": {
+          "en": "Test assignment"
+        },
+        "description": {
+          "en": "the assignment activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T10:00:54+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_assign\\event\\feedback_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_assign\\feedback_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the module assign of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
+### User removed a given submission to the Assignment
 '\mod_assign\event\remove_submission_form_viewed' => 'mod_assign\remove_submission_form_viewed',
+```
+ {
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/assignment",
+        "name": {
+          "en": "Test assignment"
+        },
+        "description": {
+          "en": "the assignment activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T10:13:28+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_assign\\event\\remove_submission_form_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_assign\\remove_submission_form_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the module assign of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
 '\mod_assign\event\submission_confirmation_form_viewed' => 'mod_assign\submission_confirmation_form_viewed',
 
@@ -1437,8 +1722,120 @@ As described in mod_assign\event\course_module_viewed, the submission_status_vie
     }
   },
 ```
-
+### User added an online Text to the Assignment
 '\assignsubmission_file\event\submission_created' => 'assignsubmission_file\submission_created',
+It is possible to upload a file but also plain text to the Assignment. This event represents the Text.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/create",
+      "display": {
+        "en": "created"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://adlnet.gov/expapi/activities/assessment",
+        "name": {
+          "en": "Assignment submission"
+        },
+        "description": {
+          "en": "the assignment submission"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T10:10:12+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\assignsubmission_onlinetext\\event\\submission_created",
+          "event_function": "\\src\\transformer\\events\\assignsubmission_onlinetext\\submission_created"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the assignment activity"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://activitystrea.ms/schema/1.0/article",
+              "name": {
+                "en": "online text"
+              },
+              "description": {
+                "en": "the assignment assessable"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 ### User updated the assignment submission
 '\assignsubmission_file\event\submission_updated' => 'assignsubmission_file\submission_updated',
 Either the File, license or description has been updated.
@@ -1559,8 +1956,108 @@ Either the File, license or description has been updated.
 // Assign submission online text.
 
 '\assignsubmission_onlinetext\event\assessable_uploaded' => 'assignsubmission_onlinetext\assessable_uploaded',
-
+### User submitted plain Text to the assignment (Only on creation)
 '\assignsubmission_onlinetext\event\submission_created' => 'assignsubmission_onlinetext\submission_created',
+User created the Submission with text submitted in it.
+```
+ {
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/assignment",
+        "name": {
+          "en": "Test assignment"
+        },
+        "description": {
+          "en": "the assignment activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T10:13:28+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_assign\\event\\remove_submission_form_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_assign\\remove_submission_form_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the module assign of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
 '\assignsubmission_onlinetext\event\submission_updated' => 'assignsubmission_onlinetext\submission_updated',
 
