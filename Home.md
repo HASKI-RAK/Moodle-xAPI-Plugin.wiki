@@ -10,8 +10,80 @@ It begins with a small
 // Core.
 
 '\core\event\badge_listing_viewed' => 'core\badge_listing_viewed',
-
+### User looks at one of his badges
 '\core\event\badge_viewed' => 'core\badge_viewed',
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/badges/badge.php?hash=d2f7c832f289e20090b42ce402ebf06ab59c7905",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/badge",
+        "name": {
+          "en": "A NEW Badge"
+        },
+        "description": {
+          "en": "the badge awarded to celebrate achievements"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T13:49:52+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\badge_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\badge_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
 '\core\event\course_category_viewed' => 'core\course_category_viewed',
 
@@ -269,8 +341,81 @@ The Dashboard is always available in the Menubar.
   },
 ```
 
-
+### User reset his Dashboard back to default
 '\core\event\dashboard_reset' => 'core\dashboard_reset',
+The User is allowed to activate his Edit rights on the Dashboard-Page to reset his Dashboard back to default. 
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://vocab.xapi.fr/verbs/reset",
+      "display": {
+        "en": "reset"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/my/?user=7",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/page",
+        "name": {
+          "en": "Dashboard"
+        },
+        "description": {
+          "en": "customisable page for providing users with details of their progress and upcoming deadlines"
+        }
+      }
+    },
+    "timestamp": "2023-08-14T13:58:24+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\dashboard_reset",
+          "event_function": "\\src\\transformer\\events\\core\\dashboard_reset"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
 '\core\event\group_message_sent' => 'core\group_message_sent',
 
