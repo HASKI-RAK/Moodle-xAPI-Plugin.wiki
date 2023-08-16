@@ -7,7 +7,7 @@ It begins with a small
 * **Moodle-Url** and lastly with the resulting
 * **xAPI-Statement**. 
 
-// Core.
+# // Core.
 ### User looks at all badges of a course
 '\core\event\badge_listing_viewed' => 'core\badge_listing_viewed',
 Inside a course the clicks on "Badges" to view all available Badges. Event will only occur, if there is at least 1 Badge in a course.
@@ -424,6 +424,7 @@ Moodle-Url = http://localhost/course/info.php?id=3 (courseId = 3)
     }
   },
 ```
+
 ### User or System updated an activity completion status
 '\core\event\course_module_completion_updated' => 'core\course_module_completion_updated',
 This event occurs by either clicking on the "Done"-Button or if the system changes the Status itself (on basis of activity settings)
@@ -609,6 +610,7 @@ Moodle-Url = http://localhost/course/resources.php?id=2 (courseId = 2)
     }
   }
 ```
+
 ### User searched for courses in the search bar
 '\core\event\courses_searched' => 'core\courses_searched',
 Moodle-Url = http://localhost/course/search.php
@@ -684,6 +686,7 @@ Moodle-Url = http://localhost/course/search.php
     }
   }
 ```
+
 ### User looks at his Grades of a single Course
 '\core\event\course_user_report_viewed' => 'core\course_user_report_viewed',
 User clicks on his Avatar (top right), selects "Grades" and clicks on a course to see the Grades to a specific course.
@@ -777,6 +780,7 @@ User clicks on his Avatar (top right), selects "Grades" and clicks on a course t
     }
   }
 ```
+
 ### User clicked on a course
 '\core\event\course_viewed' => 'core\course_viewed',
 User clicked on any course.
@@ -855,6 +859,7 @@ User clicked on any course.
     }
   }
 ```
+
 ### User clicked on "Dashboard"-Button
 '\core\event\dashboard_viewed' => 'core\dashboard_viewed',
 The Dashboard is always available in the Menubar.
@@ -1006,6 +1011,7 @@ The User is allowed to activate his Edit rights on the Dashboard-Page to reset h
     }
   },
 ```
+
 ### User sends a message to a Group 
 '\core\event\group_message_sent' => 'core\group_message_sent',
 For this to happen, a group has to be created by an Admin and additionaly the group messaging functionality has to be enabled for the desired groups.
@@ -1119,6 +1125,7 @@ For this to happen, a group has to be created by an Admin and additionaly the gr
     }
   }
 ```
+
 ### User deleted a message
 '\core\event\message_deleted' => 'core\message_deleted',
 This event functions normal if a 1 to 1 private message gets deleted. But if a group message gets deleted this event will get sent for every member of the group (5 members = 5 events)
@@ -1187,6 +1194,7 @@ This event functions normal if a 1 to 1 private message gets deleted. But if a g
     }
   },
 ```
+
 ### User sent a message to another User
 '\core\event\message_sent' => 'core\message_sent',
 ```
@@ -1268,6 +1276,7 @@ This event functions normal if a 1 to 1 private message gets deleted. But if a g
     }
   }
 ```
+
 ### User viewed a message that was sent to him
 '\core\event\message_viewed' => 'core\message_viewed',
 ```
@@ -1349,6 +1358,7 @@ This event functions normal if a 1 to 1 private message gets deleted. But if a g
     }
   },
 ```
+
 ### Admin created an assignment
 '\core\event\grade_item_created' => 'core\grade_item_created',
 ```
@@ -1441,6 +1451,7 @@ This event functions normal if a 1 to 1 private message gets deleted. But if a g
     }
   },
 ```
+
 ### Admin updated an Assignment
 '\core\event\grade_item_updated' => 'core\grade_item_updated',
 ```
@@ -1533,6 +1544,7 @@ This event functions normal if a 1 to 1 private message gets deleted. But if a g
     }
   },
 ```
+
 ### Admin added a User to a Group
 '\core\event\group_member_added' => 'core\group_member_added',
 To create a Group. Participants, dropdown select "Groups", crate a gorup and add members.
@@ -1630,6 +1642,7 @@ To create a Group. Participants, dropdown select "Groups", crate a gorup and add
     }
   }
 ```
+
 ### Admin removed a User from a group
 '\core\event\group_member_removed' => 'core\group_member_removed',
 In the Tab "Participants" you can select "Group" and remove Users from a selected Group.
@@ -1728,11 +1741,177 @@ In the Tab "Participants" you can select "Group" and remove Users from a selecte
   }
 ```
 
+### Could not reproduce (SMTP needed?)
 '\core\event\notification_sent' => 'core\notification_sent',
 
+### User viewed his notifications
 '\core\event\notification_viewed' => 'core\notification_viewed',
-
+At top the user can click on the Notification-Icon and click on any Notification to get to the Notification-Page.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/message/output/popup/notifications.php?notificationid=108",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/alert",
+        "name": {
+          "en": "Kurs-1 content change"
+        },
+        "description": {
+          "en": "the notification of an activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T11:43:38+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\notification_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\notification_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+### User viewed his recent Activity in a course
 '\core\event\recent_activity_viewed' => 'core\recent_activity_viewed',
+Moodle-Url = http://localhost/course/recent.php?id=2 (courseId = 2)
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/recent.php?id=2",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/page",
+        "name": {
+          "en": "Kurs-1 recent activity"
+        },
+        "description": {
+          "en": "the recent modules used in the course"
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:34:11+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\recent_activity_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\recent_activity_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 ### Admin enrolled a User in a course and assigned a Role (student, teacher...)
 '\core\event\role_assigned' => 'core\role_assigned',
 This event is tightly tied to core\event\user_enrolment_created
@@ -1831,15 +2010,373 @@ This event is tightly tied to core\event\user_enrolment_created
   },
 ```
 
+### Admin removed a Role from a User
 '\core\event\role_unassigned' => 'core\role_unassigned',
-
+```
+{
+    "actor": {
+      "name": "student studentski",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "4"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/unregistered",
+      "display": {
+        "en": "has been unassigned"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/admin/roles/define.php?action=view&roleid=5",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/role",
+        "name": {
+          "en": "student role"
+        },
+        "description": {
+          "en": "the role assigned to the user in the course"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:04:52+01:00",
+    "context": {
+      "platform": "Moodle",
+      "instructor": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\role_unassigned",
+          "event_function": "\\src\\transformer\\events\\core\\role_unassigned"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
+### Admin changes an existing Role (pretty rare)
 '\core\event\role_updated' => 'core\role_updated',
-
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/update",
+      "display": {
+        "en": "updated"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/admin/roles/define.php?action=view&roleid=3",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/role",
+        "name": {
+          "en": "editingteacher role"
+        },
+        "description": {
+          "en": "the role assigned to the user in the course"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:50:43+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\role_updated",
+          "event_function": "\\src\\transformer\\events\\core\\role_updated"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+### User used the Search functionality (Global search has to be active)
 '\core\event\search_results_viewed' => 'core\search_results_viewed',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/search/index.php?q=hello",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/page",
+        "name": {
+          "en": "search results"
+        },
+        "description": {
+          "en": "the results of the searched query"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:53:10+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\search_results_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\search_results_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### Admin created a new User
 '\core\event\user_created' => 'core\user_created',
+```
+{
+    "actor": {
+      "name": "Chelisey Tragedeigh",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "8"
+      }
+    },
+    "verb": {
+      "id": "http://adlnet.gov/expapi/verbs/registered",
+      "display": {
+        "en": "registered to"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/lms",
+        "name": {
+          "en": "New Site"
+        },
+        "description": {
+          "en": "description of the site: Moodle powered by Bitnami"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:56:43+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\user_created",
+          "event_function": "\\src\\transformer\\events\\core\\user_created"
+        }
+      },
+      "contextActivities": {
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### Admin deleted an existing User
 '\core\event\user_deleted' => 'core\user_deleted',
+```
+{
+    "actor": {
+      "name": "Chelisey Tragedeigh",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "8"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/unregistered",
+      "display": {
+        "en": "unregistered from"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/lms",
+        "name": {
+          "en": "New Site"
+        },
+        "description": {
+          "en": "description of the site: Moodle powered by Bitnami"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:57:39+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\user_deleted",
+          "event_function": "\\src\\transformer\\events\\core\\user_deleted"
+        }
+      },
+      "contextActivities": {
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+
 ### Admin enrolled a User in a course (Statement without Role)
 '\core\event\user_enrolment_created' => 'core\user_enrolment_created',
 This event holds only the event, that a user got enrolled in a course, but not the Role.
@@ -1926,9 +2463,178 @@ This event holds only the event, that a user got enrolled in a course, but not t
   },
 ```
 
+### Admin unenrolled a User
 '\core\event\user_enrolment_deleted' => 'core\user_enrolment_deleted',
+In the "Participants" Tab an Admin can "delete" users to unenrol them from the course.
+```
+{
+    "actor": {
+      "name": "student studentski",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "4"
+      }
+    },
+    "verb": {
+      "id": "http://adlnet.gov/expapi/verbs/unregistered",
+      "display": {
+        "en": "unenrolled from"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/view.php?id=2",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/lms/course",
+        "name": {
+          "en": "Kurs-1"
+        },
+        "description": {
+          "en": ""
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:04:52+01:00",
+    "context": {
+      "platform": "Moodle",
+      "instructor": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\user_enrolment_deleted",
+          "event_function": "\\src\\transformer\\events\\core\\user_enrolment_deleted"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  } 
+```
 
+### Admin changed the Enrolment details of a user
 '\core\event\user_enrolment_updated' => 'core\user_enrolment_updated',
+In the "Participants" Tab the admin can change details about the enrolment, enrolment end-date for example. 
+```
+{
+    "actor": {
+      "name": "student studentski",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "3"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/update",
+      "display": {
+        "en": "updated enrollment to"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/course/view.php?id=2",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/lms/course",
+        "name": {
+          "en": "Kurs-1"
+        },
+        "description": {
+          "en": ""
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:09:18+01:00",
+    "context": {
+      "platform": "Moodle",
+      "instructor": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\user_enrolment_updated",
+          "event_function": "\\src\\transformer\\events\\core\\user_enrolment_updated"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
+
 ### User clicked on "Participants" inside a course
 '\core\event\user_list_viewed' => 'core\user_list_viewed',
 moodle-url = http://localhost/user/index.php?id=2
@@ -2083,6 +2789,7 @@ moodle-url = http://localhost/user/index.php?id=2
     }
   }
   ```
+  
 ### User Logged out
 '\core\event\user_loggedout' => 'core\user_loggedout',
 ```
@@ -2143,6 +2850,7 @@ moodle-url = http://localhost/user/index.php?id=2
     }
   },
 ```
+
 ### User viewed own or another User Profile
 '\core\event\user_profile_viewed' => 'core\user_profile_viewed',
 ```
@@ -2221,11 +2929,86 @@ moodle-url = http://localhost/user/index.php?id=2
   }
 ```
 
+### Admin updated User information
 '\core\event\user_updated' => 'core\user_updated',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/update",
+      "display": {
+        "en": "updated"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/user/profile.php?id=2",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/user-profile",
+        "name": {
+          "en": "profile of Admin User"
+        },
+        "description": {
+          "en": "The profile page of the actor"
+        },
+        "extensions": {
+          "https://moodle.org/xapi/extensions/user_id": "2"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T13:58:57+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\user_updated",
+          "event_function": "\\src\\transformer\\events\\core\\user_updated"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
-  
-
-// Assign.
+ 
+# // Assign.
 ### User pressed on "save changes" in the Assignment
 '\mod_assign\event\assessable_submitted' => 'mod_assign\assignment_submitted',
 ```
