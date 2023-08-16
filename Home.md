@@ -3098,6 +3098,7 @@ moodle-url = http://localhost/user/index.php?id=2
     }
   },
 ```
+
 ### User viewed instance-list of assign activity in a course
 '\mod_assign\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search) 
@@ -3192,6 +3193,7 @@ Moodle-Url = (http://localhost/mod/assign/index.php?id=2) (courseId = 2)
     }
   }
 ```
+
 ### User clicked on the Assignment (comes in combination with submission_status_viewed)
 '\mod_assign\event\course_module_viewed' => 'mod_assign\course_module_viewed',
 When a user has clicked on an assignment, there are always the 2 events (course_module_viewed & submission_status_viewed). If there is only the course_module_viewed event, then a User/Admin has clicked "Grade" on the Assignment. On the grading page, there is no submission status displayed, that is why this event is not sent when grading. (Needs further testing, user clicks on assignment without having anything submitted)
@@ -3282,6 +3284,7 @@ When a user has clicked on an assignment, there are always the 2 events (course_
     }
   }
 ```
+
 ### User clicked on Assignment after Grading
 '\mod_assign\event\feedback_viewed' => 'mod_assign\feedback_viewed',
 ```
@@ -3383,6 +3386,7 @@ When a user has clicked on an assignment, there are always the 2 events (course_
     }
   },
 ```
+
 ### User removed a given submission to the Assignment
 '\mod_assign\event\remove_submission_form_viewed' => 'mod_assign\remove_submission_form_viewed',
 ```
@@ -3484,6 +3488,7 @@ When a user has clicked on an assignment, there are always the 2 events (course_
     }
   },
 ```
+
 ### User submitted an assignment by clicking "submit"
 '\mod_assign\event\submission_confirmation_form_viewed' => 'mod_assign\submission_confirmation_form_viewed',
 In the Assignment-Settings there is an option "Require students to click the submit button" that needs to get turned on, to get this kind of event.
@@ -3586,6 +3591,7 @@ In the Assignment-Settings there is an option "Require students to click the sub
     }
   },
 ```
+
 ### User submits another attempt, after Teacher allowed additional attempt
 '\mod_assign\event\submission_duplicated' => 'mod_assign\submission_duplicated',
 For this event the user has to submit an initial attempt. After the submission the Tacher has to manually reopen the Assignment for this Student. Now the student can submit a second attempt that triggers this event.
@@ -3790,6 +3796,7 @@ For this event the user has to submit an initial attempt. After the submission t
     }
   }
 ```
+
 ### Admin/Teacher graded an Assignment
 '\mod_assign\event\submission_graded' => 'mod_assign\assignment_graded',
 ```
@@ -3897,6 +3904,7 @@ For this event the user has to submit an initial attempt. After the submission t
     }
   }
 ```
+
 ### User clicked on his submission status (opened an Assignment)
 '\mod_assign\event\submission_status_viewed' => 'mod_assign\submission_status_viewed',
 As described in mod_assign\event\course_module_viewed, the submission_status_viewed event only occurs in combination. If both events occur after another, the user has clicked on the Assignment (and he already has an assignemnt submitted)
@@ -4012,11 +4020,112 @@ As described in mod_assign\event\course_module_viewed, the submission_status_vie
   }
 ```
 
+### Teacher/Admin views the online submission of an Assignment
 '\mod_assign\event\submission_viewed' => 'mod_assign\submission_viewed',
+The teacher has to click on the magnifying glas symbol to view the online submission. Seems like only viewing the online submission generates this event.
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/assignment",
+        "name": {
+          "en": "Test assignment"
+        },
+        "description": {
+          "en": "the assignment activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:03:10+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_assign\\event\\submission_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_assign\\submission_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": "Hallo dear friend, how are you today. This is hopefully what is called \"course Information\"."
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the module assign of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
-  
 
-// Assign submission comments.
+# // Assign submission comments.
+
 ### User commented inside an Assignment
 '\assignsubmission_comments\event\comment_created' => 'assignsubmission_comments\comment_created',
 ```
@@ -4118,6 +4227,7 @@ As described in mod_assign\event\course_module_viewed, the submission_status_vie
     }
   },
 ```
+
 ### User deleted a comment inside an Assignment
 '\assignsubmission_comments\event\comment_deleted' => 'assignsubmission_comments\comment_deleted',
 ```
@@ -4220,9 +4330,8 @@ As described in mod_assign\event\course_module_viewed, the submission_status_vie
   }
 ```
 
-  
 
-// Assign submission file.
+# // Assign submission file.
 ### User uploaded File to assignment
 '\assignsubmission_file\event\assessable_uploaded' => 'assignsubmission_file\assessable_uploaded',
 ```
@@ -4324,6 +4433,7 @@ As described in mod_assign\event\course_module_viewed, the submission_status_vie
     }
   },
 ```
+
 ### User added an online Text to the Assignment
 '\assignsubmission_file\event\submission_created' => 'assignsubmission_file\submission_created',
 It is possible to upload a file but also plain text to the Assignment. This event represents the Text.
@@ -4438,6 +4548,7 @@ It is possible to upload a file but also plain text to the Assignment. This even
     }
   },
 ```
+
 ### User updated the assignment submission
 '\assignsubmission_file\event\submission_updated' => 'assignsubmission_file\submission_updated',
 Either the File, license or description has been updated.
@@ -4553,11 +4664,109 @@ Either the File, license or description has been updated.
   },
 ```
 
-  
-
-// Assign submission online text.
-
+# // Assign submission online text.
+### User uploaded a file to the online submission
 '\assignsubmission_onlinetext\event\assessable_uploaded' => 'assignsubmission_onlinetext\assessable_uploaded',
+```
+ {
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/add",
+      "display": {
+        "en": "uploaded"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/article",
+        "name": {
+          "en": "online text"
+        },
+        "description": {
+          "en": "the assignment assessable"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:12:46+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\assignsubmission_onlinetext\\event\\assessable_uploaded",
+          "event_function": "\\src\\transformer\\events\\assignsubmission_onlinetext\\assessable_uploaded"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": "Hallo dear friend, how are you today. This is hopefully what is called \"course Information\"."
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the assignment activity"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
+
 ### User submitted plain Text to the assignment (Only on creation)
 '\assignsubmission_onlinetext\event\submission_created' => 'assignsubmission_onlinetext\submission_created',
 User created the Submission with text submitted in it.
@@ -4661,20 +4870,133 @@ User created the Submission with text submitted in it.
   },
 ```
 
+### User updated his submission
 '\assignsubmission_onlinetext\event\submission_updated' => 'assignsubmission_onlinetext\submission_updated',
+User can only update their submission before submitting it. 
+```
+ {
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/update",
+      "display": {
+        "en": "updated"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+      "definition": {
+        "type": "http://adlnet.gov/expapi/activities/assessment",
+        "name": {
+          "en": "Assignment submission"
+        },
+        "description": {
+          "en": "the assignment submission"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:14:57+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\assignsubmission_file\\event\\submission_updated",
+          "event_function": "\\src\\transformer\\events\\assignsubmission_file\\submission_updated"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": "Hallo dear friend, how are you today. This is hopefully what is called \"course Information\"."
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/assignment",
+              "name": {
+                "en": "Test assignment"
+              },
+              "description": {
+                "en": "the assignment activity"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/assign/view.php?id=11",
+            "definition": {
+              "type": "http://activitystrea.ms/schema/1.0/file",
+              "name": {
+                "en": "file"
+              },
+              "description": {
+                "en": "the assignment assessable"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
   
+# // Attendance. 
 
-// Attendance. https://moodle.org/plugins/mod_attendance
-### Plugin not in use yet / Maybe later
+### Plugin not in use yet / Maybe later (https://moodle.org/plugins/mod_attendance) 
 '\mod_attendance\event\attendance_taken_by_student' => 'mod_attendance\attendance_taken_by_student',
 '\mod_attendance\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 '\mod_attendance\event\session_report_viewed' => 'mod_attendance\session_report_viewed',
 
   
 
-// Bigbluebutton. https://moodle.org/plugins/mod_bigbluebuttonbn
-### Plugin not in use yet / Maybe later
+# // Bigbluebutton. 
+### Plugin not in use yet / Maybe later (https://moodle.org/plugins/mod_bigbluebuttonbn)
 '\mod_bigbluebuttonbn\event\activity_viewed' => 'mod_bigbluebuttonbn\activity_viewed',
 '\mod_bigbluebuttonbn\event\activity_management_viewed' => 'mod_bigbluebuttonbn\activity_management_viewed',
 '\mod_bigbluebuttonbn\event\live_session_event' => 'mod_bigbluebuttonbn\live_session',
@@ -4693,7 +5015,7 @@ User created the Submission with text submitted in it.
 
   
 
-// Block comments.
+# // Block comments.
 ### User created a comment in the block section (Has to be enabled by course-Admin)
 '\block_comments\event\comment_created' => 'block_comments\comment_created',
 On the right sight, users can open the block section of a course. Only Admins can add specific actions actions to blocks for example comments.
@@ -4784,6 +5106,7 @@ On the right sight, users can open the block section of a course. Only Admins ca
     }
   },
 ```
+
 ### User deleted a comment in the block section
 '\block_comments\event\comment_deleted' => 'block_comments\comment_deleted',
 Users can only delete their own comments. Admins can delete all comments. 
@@ -4875,9 +5198,8 @@ Users can only delete their own comments. Admins can delete all comments.
   }
 ```
 
-  
 
-// Book.
+# // Book.
 ### User clicked on print a book
 '\booktool_print\event\book_printed' => 'mod_book\book_printed',
 Inside the book-activity, the user has to click "More" and can find the option "Print book".
@@ -4969,6 +5291,7 @@ The system throws the event as soon the Button is clicked. The user however can 
     }
   }
 ```
+
 ### User clicked on print a book-chapter
 '\booktool_print\event\chapter_printed' => 'mod_book\chapter_printed',
 Inside the book-activity, the user has to click "More" and can find the option "Print this chapter".
@@ -5072,6 +5395,7 @@ The system throws the event as soon the Button is clicked. The user however can 
     }
   }
 ```
+
 ### User viewed a book-chapter (has to open Book-Activity first)
 '\mod_book\event\chapter_viewed' => 'mod_book\chapter_viewed',
 ```
@@ -5173,6 +5497,7 @@ The system throws the event as soon the Button is clicked. The user however can 
     }
   }
 ```
+
 ### User clicked on book-activity in a course
 '\mod_book\event\course_module_instance_list_viewed' => 'all\event\course_module_instance_list_viewed',
 ```
@@ -5262,6 +5587,7 @@ The system throws the event as soon the Button is clicked. The user however can 
     }
   },
 ```
+
 ### User clicked on book-activity inside of a course
 '\mod_book\event\course_module_viewed' => 'mod_book\course_module_viewed',
 ```
@@ -5352,85 +5678,1538 @@ The system throws the event as soon the Button is clicked. The user however can 
   },
 ```
 
-  
 
-// Chat.
+# // Chat.
 
+### User looked on a list with all chats in a course
 '\mod_chat\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
+I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search)
+Moodle-Url = http://localhost/mod/feedback/index.php?id=2 (courseId = 2)
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/chat/index.php?id=4",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/collection-simple",
+        "name": {
+          "en": "list of module instances"
+        },
+        "description": {
+          "en": "list of instances for the course module chat"
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:26:02+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_chat\\event\\course_module_instance_list_viewed",
+          "event_function": "\\src\\transformer\\events\\all\\course_module_instance_list_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### User clicked on Chat-Activity
 '\mod_chat\event\course_module_viewed' => 'mod_chat\course_module_viewed',
+```
+ {
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/chat/view.php?id=18",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/chat-channel",
+        "name": {
+          "en": "Pepelaugh"
+        },
+        "description": {
+          "en": "the module chat of the course"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:23:09+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_chat\\event\\course_module_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_chat\\course_module_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User sent a message in the Chat-Activity
 '\mod_chat\event\message_sent' => 'mod_chat\message_sent',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/send",
+      "display": {
+        "en": "sent"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/chat/gui_ajax/index.php?id=1",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/chat-message",
+        "name": {
+          "en": "Message"
+        },
+        "description": {
+          "en": "the message of the chat"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:21:03+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_chat\\event\\message_sent",
+          "event_function": "\\src\\transformer\\events\\mod_chat\\message_sent"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/chat/view.php?id=18",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/chat-channel",
+              "name": {
+                "en": "Pepelaugh"
+              },
+              "description": {
+                "en": "the module chat of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### User viewed "Past sessions"
 '\mod_chat\event\sessions_viewed' => 'mod_chat\sessions_viewed',
+Inside the activity there is a Tab that shows the Past sessions of all Users
+```
+ {
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/chat/report.php?id=18",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/review",
+        "name": {
+          "en": "sessions report of Pepelaugh"
+        },
+        "description": {
+          "en": "the report of the chat session"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:23:30+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_chat\\event\\sessions_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_chat\\sessions_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/chat/view.php?id=18",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/chat-channel",
+              "name": {
+                "en": "Pepelaugh"
+              },
+              "description": {
+                "en": "the module chat of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
   
 
-// Checklist.
-
+# // Checklist. Plugin not in use
+(https://moodle.org/plugins/mod_checklist)
 '\mod_checklist\event\checklist_completed' => 'mod_checklist\checklist_completed',
-
 '\mod_checklist\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
-
 '\mod_checklist\event\course_module_viewed' => 'mod_checklist\course_module_viewed',
-
 '\mod_checklist\event\student_checks_updated' => 'mod_checklist\student_checks_updated',
 
   
 
-// Choice.
+# // Choice.
 
+### User chose an answer and submitted it
 '\mod_choice\event\answer_created' => 'mod_choice\answer_created',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/create",
+      "display": {
+        "en": "created"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/choice/view.php?id=19",
+      "definition": {
+        "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+        "interactionType": "choice",
+        "name": {
+          "en": "Red or Blue pill"
+        },
+        "description": {
+          "en": "the choice activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:29:50+01:00",
+    "result": {
+      "response": "Red"
+    },
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_choice\\event\\answer_created",
+          "event_function": "\\src\\transformer\\events\\mod_choice\\answer_created"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/choice/view.php?id=19",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/poll",
+              "name": {
+                "en": "Red or Blue pill"
+              },
+              "description": {
+                "en": "the module choice of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User resetted his choice (has to be enabled)
 '\mod_choice\event\answer_deleted' => 'mod_choice\answer_deleted',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/delete",
+      "display": {
+        "en": "deleted"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/choice/view.php?id=19",
+      "definition": {
+        "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+        "interactionType": "choice",
+        "name": {
+          "en": "Red or Blue pill"
+        },
+        "description": {
+          "en": "the choice activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:31:16+01:00",
+    "result": {
+      "response": "Red"
+    },
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_choice\\event\\answer_deleted",
+          "event_function": "\\src\\transformer\\events\\mod_choice\\answer_deleted"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/choice/view.php?id=19",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/poll",
+              "name": {
+                "en": "Red or Blue pill"
+              },
+              "description": {
+                "en": "the module choice of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
-'\mod_choice\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
+### User watched a list with all choice-activities in a course
+'\mod_choice\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search)
+Moodle-Url = http://localhost/mod/choice/index.php?id=2 (courseId = 2)
+```
+  {
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/delete",
+      "display": {
+        "en": "deleted"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/choice/view.php?id=19",
+      "definition": {
+        "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+        "interactionType": "choice",
+        "name": {
+          "en": "Red or Blue pill"
+        },
+        "description": {
+          "en": "the choice activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:31:16+01:00",
+    "result": {
+      "response": "Red"
+    },
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_choice\\event\\answer_deleted",
+          "event_function": "\\src\\transformer\\events\\mod_choice\\answer_deleted"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/choice/view.php?id=19",
+            "definition": {
+              "type": "http://vocab.xapi.fr/activities/poll",
+              "name": {
+                "en": "Red or Blue pill"
+              },
+              "description": {
+                "en": "the module choice of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User clicked on choice-activity
 '\mod_choice\event\course_module_viewed' => 'mod_choice\course_module_viewed',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/choice/view.php?id=19",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/poll",
+        "name": {
+          "en": "Red or Blue pill"
+        },
+        "description": {
+          "en": "the module choice of the course"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:30:57+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_choice\\event\\course_module_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_choice\\course_module_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
-  
 
-// Choice group.
-
+# // Choice group. Plugin not in use
+(https://moodle.org/plugins/mod_choicegroup)
 '\mod_choicegroup\event\choice_removed' => 'mod_choicegroup\choice_removed',
-
 '\mod_choicegroup\event\choice_updated' => 'mod_choicegroup\choice_updated',
-
 '\mod_choicegroup\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 
   
 
-// Database.
+# // Database.
 
+### User commented a database entry (has to be allowed)
 '\mod_data\event\comment_created' => 'mod_data\comment_created',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/create",
+      "display": {
+        "en": "created"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/dataview.php?id=20",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/comment",
+        "name": {
+          "en": "comment in database_entry"
+        },
+        "description": {
+          "en": "the comment to the activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:49:11+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_data\\event\\comment_created",
+          "event_function": "\\src\\transformer\\events\\mod_data\\comment_created"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/data/view.php?id=20",
+            "definition": {
+              "type": "http://activitystrea.ms/schema/1.0/collection",
+              "name": {
+                "en": "What is a moodle DB?"
+              },
+              "description": {
+                "en": "the module data of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### User deleted a comment
 '\mod_data\event\comment_deleted' => 'mod_data\comment_deleted',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/delete",
+      "display": {
+        "en": "deleted"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/dataview.php?id=20",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/comment",
+        "name": {
+          "en": "comment in comment id: 7"
+        },
+        "description": {
+          "en": "deleted"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:50:55+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_data\\event\\comment_deleted",
+          "event_function": "\\src\\transformer\\events\\mod_data\\comment_deleted"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/data/view.php?id=20",
+            "definition": {
+              "type": "http://activitystrea.ms/schema/1.0/collection",
+              "name": {
+                "en": "What is a moodle DB?"
+              },
+              "description": {
+                "en": "the module data of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### User looked at a list with all database-activities of a course
 '\mod_data\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
+I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search)
+Moodle-Url = http://localhost/mod/data/index.php?id=2 (courseId = 2)
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/data/index.php?id=4",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/collection-simple",
+        "name": {
+          "en": "list of module instances"
+        },
+        "description": {
+          "en": "list of instances for the course module data"
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:38:00+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_data\\event\\course_module_instance_list_viewed",
+          "event_function": "\\src\\transformer\\events\\all\\course_module_instance_list_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### User clicked on database-activity
 '\mod_data\event\course_module_viewed' => 'mod_data\course_module_viewed',
+```
+ {
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/data/view.php?id=20",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/collection",
+        "name": {
+          "en": "What is a moodle DB?"
+        },
+        "description": {
+          "en": "the module data of the course"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:39:50+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_data\\event\\course_module_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_data\\course_module_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### User created a database entry
 '\mod_data\event\record_created' => 'mod_data\record_created',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/create",
+      "display": {
+        "en": "created"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/data/view.php?d=1&rid=1",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/article",
+        "name": {
+          "en": "Database record"
+        },
+        "description": {
+          "en": "the record of the database"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:40:53+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_data\\event\\record_created",
+          "event_function": "\\src\\transformer\\events\\mod_data\\record_created"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/data/view.php?id=20",
+            "definition": {
+              "type": "http://activitystrea.ms/schema/1.0/collection",
+              "name": {
+                "en": "What is a moodle DB?"
+              },
+              "description": {
+                "en": "the module data of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User deleted a database entry
 '\mod_data\event\record_deleted' => 'mod_data\record_deleted',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/delete",
+      "display": {
+        "en": "deleted"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/data/view.php?d=2&rid=1",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/article",
+        "name": {
+          "en": "Database record"
+        },
+        "description": {
+          "en": "the record of the database"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:43:37+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_data\\event\\record_deleted",
+          "event_function": "\\src\\transformer\\events\\mod_data\\record_deleted"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/data/view.php?id=20",
+            "definition": {
+              "type": "http://activitystrea.ms/schema/1.0/collection",
+              "name": {
+                "en": "What is a moodle DB?"
+              },
+              "description": {
+                "en": "the module data of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User updated a database entry
 '\mod_data\event\record_updated' => 'mod_data\record_updated',
-
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/update",
+      "display": {
+        "en": "updated"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/data/view.php?d=1&rid=1",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/article",
+        "name": {
+          "en": "Database record"
+        },
+        "description": {
+          "en": "the record of the database"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T14:43:46+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_data\\event\\record_updated",
+          "event_function": "\\src\\transformer\\events\\mod_data\\record_updated"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=4",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs 3"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/data/view.php?id=20",
+            "definition": {
+              "type": "http://activitystrea.ms/schema/1.0/collection",
+              "name": {
+                "en": "What is a moodle DB?"
+              },
+              "description": {
+                "en": "the module data of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
   
 
-// Facetoface.
-
+# // Facetoface. Plugin not in use
+(https://moodle.org/plugins/mod_facetoface)
 '\mod_facetoface\event\cancel_booking' => 'mod_facetoface\cancel_booking',
-
 '\mod_facetoface\event\course_module_viewed' => 'mod_facetoface\course_module_viewed',
-
 '\mod_facetoface\event\signup_success' => 'mod_facetoface\signup_success',
-
 '\mod_facetoface\event\take_attendance' => 'mod_facetoface\take_attendance',
 
   
 
-// Feedback.
+# // Feedback.
 ### User viewed instance-list of feedback activity in a course
 '\mod_feedback\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search)
@@ -5525,6 +7304,7 @@ Moodle-Url = http://localhost/mod/feedback/index.php?id=2 (courseId = 2)
     }
   }
 ```
+
 ### User clicked on a Feedback activity
 '\mod_feedback\event\course_module_viewed' => 'mod_feedback\course_module_viewed',
 ```
@@ -5614,6 +7394,7 @@ Moodle-Url = http://localhost/mod/feedback/index.php?id=2 (courseId = 2)
     }
   }
 ```
+
 ### User submitted/completed a Feedback
 '\mod_feedback\event\response_submitted' => 'mod_feedback\response_submitted\handler',
 User successfully completed a Feedback/ answered all needed questions and pressed continue.
@@ -5716,6 +7497,7 @@ User successfully completed a Feedback/ answered all needed questions and presse
     }
   },
 ```
+
 ### Admin/Teacher deletes a Feedback Response
 '\mod_feedback\event\response_deleted' => 'mod_feedback\response_deleted',
 ```
@@ -5818,10 +7600,110 @@ User successfully completed a Feedback/ answered all needed questions and presse
   }
 ```
   
+# // Folder.
 
-// Folder.
-
+### User downloaded all files in a folder
 '\mod_folder\event\all_files_downloaded' => 'mod_folder\all_files_downloaded',
+```
+ {
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/downloaded",
+      "display": {
+        "en": "downloaded"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/folder/view.php?id=21",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/collection",
+        "name": {
+          "en": "This is a folder"
+        },
+        "description": {
+          "en": "the folder resource"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:00:42+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_folder\\event\\all_files_downloaded",
+          "event_function": "\\src\\transformer\\events\\mod_folder\\all_files_downloaded"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": "Hallo dear friend, how are you today. This is hopefully what is called \"course Information\"."
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/folder/view.php?id=21",
+            "definition": {
+              "type": "http://activitystrea.ms/schema/1.0/collection",
+              "name": {
+                "en": "This is a folder"
+              },
+              "description": {
+                "en": "the module folder of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+
 ### User viewed instance-list of activity folder in a course
 '\mod_folder\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search) 
@@ -5917,11 +7799,99 @@ Moodle-Url = http://localhost/mod/folder/index.php?id=2 (courseId = 2)
   }
 ```
 
+### User clicked on the folder-activity
 '\mod_folder\event\course_module_viewed' => 'mod_folder\course_module_viewed',
-
+```
+  {
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/folder/view.php?id=21",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/collection",
+        "name": {
+          "en": "This is a folder"
+        },
+        "description": {
+          "en": "the module folder of the course"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:00:39+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_folder\\event\\course_module_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_folder\\course_module_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": "Hallo dear friend, how are you today. This is hopefully what is called \"course Information\"."
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
   
 
-// Forum.
+# // Forum
+
 ### User opened a topic in a forum and may have uploaded more that a message
 '\mod_forum\event\assessable_uploaded' => 'mod_forum\assessable_uploaded',
 ```
@@ -6049,6 +8019,7 @@ Moodle-Url = http://localhost/mod/folder/index.php?id=2 (courseId = 2)
     }
   },
 ```
+
 ### User viewed instance-list of forum activity in a course
 '\mod_forum\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search) 
@@ -6143,6 +8114,7 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
     }
   }
 ```
+
 ### User clicked on the Announcement-Activity
 '\mod_forum\event\course_module_viewed' => 'mod_forum\course_module_viewed',
 ```
@@ -6232,7 +8204,112 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
     }
   },
 ```
+
+### User searched in a forum
 '\mod_forum\event\course_searched' => 'mod_forum\course_searched',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/search",
+      "display": {
+        "en": "searched"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080mod/forum/search.php?id=2&search=hello",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/tag",
+        "name": {
+          "en": "term hello"
+        },
+        "description": {
+          "en": "the searched query"
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:02:32+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_forum\\event\\course_searched",
+          "event_function": "\\src\\transformer\\events\\mod_forum\\course_searched"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/forum-topic",
+              "name": {
+                "en": "not available"
+              },
+              "description": {
+                "en": "deleted"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+
 ### User created a topic inside of the Announcement-Activity
 '\mod_forum\event\discussion_created' => 'mod_forum\discussion_created',
 ```
@@ -6334,6 +8411,7 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
     }
   },
 ```
+
 ### User deleted a discussion inside the Announcement-Activity
 '\mod_forum\event\discussion_deleted' => 'mod_forum\discussion_deleted',
 ```
@@ -6435,6 +8513,7 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
     }
   },
 ```
+
 ### User opened a discussion inside the Announcement-Activity
 '\mod_forum\event\discussion_viewed' => 'mod_forum\discussion_viewed',
 ```
