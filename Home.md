@@ -1119,8 +1119,74 @@ For this to happen, a group has to be created by an Admin and additionaly the gr
     }
   }
 ```
-
+### User deleted a message
 '\core\event\message_deleted' => 'core\message_deleted',
+This event functions normal if a 1 to 1 private message gets deleted. But if a group message gets deleted this event will get sent for every member of the group (5 members = 5 events)
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/delete",
+      "display": {
+        "en": "deleted"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/message/index.php",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/chat-message",
+        "name": {
+          "en": "Message"
+        },
+        "description": {
+          "en": "the message of the site messaging system"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T10:12:41+01:00",
+    "context": {
+      "platform": "Moodle",
+      "team": {
+        "name": "student studentski",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "4"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\message_deleted",
+          "event_function": "\\src\\transformer\\events\\core\\message_deleted"
+        }
+      },
+      "contextActivities": {
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 ### User sent a message to another User
 ```
  {
@@ -1283,10 +1349,190 @@ For this to happen, a group has to be created by an Admin and additionaly the gr
     }
   },
 ```
-
+### Admin created an assignment
 '\core\event\grade_item_created' => 'core\grade_item_created',
-
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/create",
+      "display": {
+        "en": "created"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/grade/edit/tree/index.php?id=3",
+      "definition": {
+        "type": "http://www.tincanapi.co.uk/activitytypes/grade_classification",
+        "name": {
+          "en": "Open Assignment important"
+        },
+        "description": {
+          "en": ""
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-16T10:04:47+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\grade_item_created",
+          "event_function": "\\src\\transformer\\events\\core\\grade_item_created"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": "Hallo dear friend, how are you today. This is hopefully what is called \"course Information\"."
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
+### Admin updated an Assignment
 '\core\event\grade_item_updated' => 'core\grade_item_updated',
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/update",
+      "display": {
+        "en": "updated"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/grade/edit/tree/index.php?id=3",
+      "definition": {
+        "type": "http://www.tincanapi.co.uk/activitytypes/grade_classification",
+        "name": {
+          "en": "Open Assignment maybe not that important"
+        },
+        "description": {
+          "en": ""
+        },
+        "extensions": {
+          "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+        }
+      }
+    },
+    "timestamp": "2023-08-16T10:06:03+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\grade_item_updated",
+          "event_function": "\\src\\transformer\\events\\core\\grade_item_updated"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=3",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-2"
+              },
+              "description": {
+                "en": "Hallo dear friend, how are you today. This is hopefully what is called \"course Information\"."
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 ### Admin added a User to a Group
 '\core\event\group_member_added' => 'core\group_member_added',
 To create a Group. Participants, dropdown select "Groups", crate a gorup and add members.
