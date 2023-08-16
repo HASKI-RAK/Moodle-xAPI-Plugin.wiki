@@ -8616,9 +8616,210 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
   }
 ```
 
+### User subscribed to a forum discussion (subscription has to be optional)
 '\mod_forum\event\discussion_subscription_created' => 'mod_forum\discussion_subscription_created',
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://adlnet.gov/expapi/verbs/registered",
+      "display": {
+        "en": "subscribed to"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/forum/subscribe.php?id=1&d=3",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/registration",
+        "name": {
+          "en": "discussion okdioki"
+        },
+        "description": {
+          "en": "the subscription to the forum discussion"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:11:26+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_forum\\event\\discussion_subscription_created",
+          "event_function": "\\src\\transformer\\events\\mod_forum\\discussion_subscription_created"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/forum/view.php?id=1",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/forum-topic",
+              "name": {
+                "en": "Announcements"
+              },
+              "description": {
+                "en": "the module forum of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### User unsubscribed from a forum discussion (subscription has to be optional)
 '\mod_forum\event\discussion_subscription_deleted' => 'mod_forum\discussion_subscription_deleted',
+```
+ {
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/unregistered",
+      "display": {
+        "en": "unsubscribed from"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/forum/subscribe.php?id=1&d=3",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/registration",
+        "name": {
+          "en": "discussion okdioki"
+        },
+        "description": {
+          "en": "the subscription to the forum discussion"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:19:18+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_forum\\event\\discussion_subscription_deleted",
+          "event_function": "\\src\\transformer\\events\\mod_forum\\discussion_subscription_deleted"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/forum/view.php?id=1",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/forum-topic",
+              "name": {
+                "en": "Announcements"
+              },
+              "description": {
+                "en": "the module forum of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+
 ### User replied to a topic inside the Announcement-Activity
 '\mod_forum\event\post_created' => 'mod_forum\post_created',
 ```
@@ -8734,6 +8935,7 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
     }
   },
 ```
+
 ### User deleted reply to a topic inside the Announcement-Activity
 '\mod_forum\event\post_deleted' => 'mod_forum\post_deleted',
 ```
@@ -8849,6 +9051,7 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
     }
   },
 ```
+
 ### User updated a reply on a topic insde of Announcement-Activity
 '\mod_forum\event\post_updated' => 'mod_forum\post_updated',
 ```
@@ -8965,19 +9168,498 @@ Moodle-Url = http://localhost/mod/forum/index.php?id=2 (courseId = 2)
   },
 ```
 
+### User sets his Readtracking preference to "No" (Readtracking has to be enabled)
 '\mod_forum\event\readtracking_disabled' => 'mod_forum\readtracking_disabled',
+User has to enable Forum tracking himself before (Profile->Preferences->Forum Pref.). Event will trigger inside of a Forum, when a user disables the Tracking.
+```
+ {
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/disabled",
+      "display": {
+        "en": "disabled readtracking in"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/forum/view.php?id=1",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/discussion",
+        "name": {
+          "en": "Announcements"
+        },
+        "description": {
+          "en": "the forum activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:31:22+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_forum\\event\\readtracking_disabled",
+          "event_function": "\\src\\transformer\\events\\mod_forum\\readtracking_disabled"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/forum/view.php?id=1",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/forum-topic",
+              "name": {
+                "en": "Announcements"
+              },
+              "description": {
+                "en": "the module forum of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User sets his Readtracking preference to "Yes" (Readtracking has to be enabled)
 '\mod_forum\event\readtracking_enabled' => 'mod_forum\readtracking_enabled',
+User has to enable Forum tracking himself before (Profile->Preferences->Forum Pref.). Event will trigger inside of a Forum, when a user disables the Tracking.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/enabled",
+      "display": {
+        "en": "enabled readtracking in"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/forum/view.php?id=1",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/discussion",
+        "name": {
+          "en": "Announcements"
+        },
+        "description": {
+          "en": "the forum activity"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:33:12+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_forum\\event\\readtracking_enabled",
+          "event_function": "\\src\\transformer\\events\\mod_forum\\readtracking_enabled"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/forum/view.php?id=1",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/forum-topic",
+              "name": {
+                "en": "Announcements"
+              },
+              "description": {
+                "en": "the module forum of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User subsribed to a forum discussion
 '\mod_forum\event\subscription_created' => 'mod_forum\subscription_created',
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://adlnet.gov/expapi/verbs/registered",
+      "display": {
+        "en": "subscribed to"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/forum/subscribe.php?id=1&d=3",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/registration",
+        "name": {
+          "en": "discussion okdioki"
+        },
+        "description": {
+          "en": "the subscription to the forum discussion"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:34:21+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_forum\\event\\discussion_subscription_created",
+          "event_function": "\\src\\transformer\\events\\mod_forum\\discussion_subscription_created"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/forum/view.php?id=1",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/forum-topic",
+              "name": {
+                "en": "Announcements"
+              },
+              "description": {
+                "en": "the module forum of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
+### User unsubscribed from a forum discussion
 '\mod_forum\event\subscription_deleted' => 'mod_forum\subscription_deleted',
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/unregistered",
+      "display": {
+        "en": "unsubscribed from"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/mod/forum/subscribe.php?id=1&d=3",
+      "definition": {
+        "type": "http://vocab.xapi.fr/activities/registration",
+        "name": {
+          "en": "discussion okdioki"
+        },
+        "description": {
+          "en": "the subscription to the forum discussion"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T15:34:19+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_forum\\event\\discussion_subscription_deleted",
+          "event_function": "\\src\\transformer\\events\\mod_forum\\discussion_subscription_deleted"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/mod/forum/view.php?id=1",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/forum-topic",
+              "name": {
+                "en": "Announcements"
+              },
+              "description": {
+                "en": "the module forum of the course"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
+### User watched the Forum posts of a User
 '\mod_forum\event\user_report_viewed' => 'mod_forum\user_report_viewed',
+This event will get called, if you navigate to a Userprofile and click on "Forum posts", to get the post history of this User.
+```
+ {
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/user-profile",
+        "name": {
+          "en": "forum posts of Admin User"
+        },
+        "description": {
+          "en": "The report of the posts created by the actor"
+        },
+        "extensions": {
+          "https://moodle.org/xapi/extensions/user_id": "2",
+          "https://moodle.org/xapi/extensions/course_id": "1"
+        }
+      },
+      "id": "http://127.0.0.1:8080/mod/forum/user.php?id=2&course=1"
+    },
+    "timestamp": "2023-08-16T15:41:41+01:00",
+    "context": {
+      "platform": "Moodle",
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\mod_forum\\event\\user_report_viewed",
+          "event_function": "\\src\\transformer\\events\\mod_forum\\user_report_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
   
-
-// Glossary.
+# // Glossary.
 
 '\mod_glossary\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 
