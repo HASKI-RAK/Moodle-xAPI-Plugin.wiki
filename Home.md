@@ -1006,22 +1006,481 @@ The User is allowed to activate his Edit rights on the Dashboard-Page to reset h
     }
   },
 ```
-
+### User sends a message to a Group 
 '\core\event\group_message_sent' => 'core\group_message_sent',
+For this to happen, a group has to be created by an Admin and additionaly the group messaging functionality has to be enabled for the desired groups.
+```
+{
+    "actor": {
+      "name": "Admin User",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "2"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/send",
+      "display": {
+        "en": "sent"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/message/index.php",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/chat-message",
+        "name": {
+          "en": "Message"
+        },
+        "description": {
+          "en": "the message of the site messaging system"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T09:58:57+01:00",
+    "context": {
+      "platform": "Moodle",
+      "team": {
+        "name": "The noobnoobs",
+        "account": {
+          "homePage": "http://127.0.0.1:8080/group/index.php?id=2&group=1",
+          "name": "GroupAccount"
+        },
+        "objectType": "Group",
+        "member": [
+          {
+            "name": "Dimitri Bigler",
+            "account": {
+              "homePage": "http://127.0.0.1:8080",
+              "userId": "7"
+            }
+          },
+          {
+            "name": "bigler student",
+            "account": {
+              "homePage": "http://127.0.0.1:8080",
+              "userId": "6"
+            }
+          },
+          {
+            "name": "Muster Student",
+            "account": {
+              "homePage": "http://127.0.0.1:8080",
+              "userId": "5"
+            }
+          },
+          {
+            "name": "student studentski",
+            "account": {
+              "homePage": "http://127.0.0.1:8080",
+              "userId": "4"
+            }
+          }
+        ]
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\group_message_sent",
+          "event_function": "\\src\\transformer\\events\\core\\group_message_sent"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
 '\core\event\message_deleted' => 'core\message_deleted',
-
+### User sent a message to another User
+```
+ {
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/send",
+      "display": {
+        "en": "sent"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/message/index.php",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/chat-message",
+        "name": {
+          "en": "Message"
+        },
+        "description": {
+          "en": "the message of the site messaging system"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T09:27:50+01:00",
+    "context": {
+      "platform": "Moodle",
+      "team": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\message_sent",
+          "event_function": "\\src\\transformer\\events\\core\\message_sent"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 '\core\event\message_sent' => 'core\message_sent',
-
+### User viewed a message that was sent to him
 '\core\event\message_viewed' => 'core\message_viewed',
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://id.tincanapi.com/verb/viewed",
+      "display": {
+        "en": "viewed"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/message/index.php",
+      "definition": {
+        "type": "http://id.tincanapi.com/activitytype/chat-message",
+        "name": {
+          "en": "Message"
+        },
+        "description": {
+          "en": "the message of the site messaging system"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T09:27:41+01:00",
+    "context": {
+      "platform": "Moodle",
+      "team": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\message_viewed",
+          "event_function": "\\src\\transformer\\events\\core\\message_viewed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+```
 
 '\core\event\grade_item_created' => 'core\grade_item_created',
 
 '\core\event\grade_item_updated' => 'core\grade_item_updated',
-
+### Admin added a User to a Group
 '\core\event\group_member_added' => 'core\group_member_added',
-
+To create a Group. Participants, dropdown select "Groups", crate a gorup and add members.
+```
+{
+    "actor": {
+      "name": "Dimitri Bigler",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "7"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/add",
+      "display": {
+        "en": "has been added in"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/group/members.php?group=1",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/group",
+        "name": {
+          "en": "The noobnoobs"
+        },
+        "description": {
+          "en": "the group of users"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T09:35:01+01:00",
+    "context": {
+      "platform": "Moodle",
+      "instructor": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\group_member_added",
+          "event_function": "\\src\\transformer\\events\\core\\group_member_added"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
+### Admin removed a User from a group
 '\core\event\group_member_removed' => 'core\group_member_removed',
+In the Tab "Participants" you can select "Group" and remove Users from a selected Group.
+```
+{
+    "actor": {
+      "name": "student studentski",
+      "account": {
+        "homePage": "http://127.0.0.1:8080",
+        "userId": "3"
+      }
+    },
+    "verb": {
+      "id": "http://activitystrea.ms/schema/1.0/remove",
+      "display": {
+        "en": "has been removed from"
+      }
+    },
+    "object": {
+      "id": "http://127.0.0.1:8080/group/members.php?group=1",
+      "definition": {
+        "type": "http://activitystrea.ms/schema/1.0/group",
+        "name": {
+          "en": "The noobnoobs"
+        },
+        "description": {
+          "en": "the group of users"
+        }
+      }
+    },
+    "timestamp": "2023-08-16T09:37:29+01:00",
+    "context": {
+      "platform": "Moodle",
+      "instructor": {
+        "name": "Admin User",
+        "account": {
+          "homePage": "http://127.0.0.1:8080",
+          "userId": "2"
+        }
+      },
+      "language": "en",
+      "extensions": {
+        "http://lrs.learninglocker.net/define/extensions/info": {
+          "http://moodle.org": "4.0.4 (Build: 20220912)",
+          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
+          "event_name": "\\core\\event\\group_member_removed",
+          "event_function": "\\src\\transformer\\events\\core\\group_member_removed"
+        }
+      },
+      "contextActivities": {
+        "grouping": [
+          {
+            "id": "http://127.0.0.1:8080",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms",
+              "name": {
+                "en": "New Site"
+              },
+              "description": {
+                "en": "description of the site: Moodle powered by Bitnami"
+              }
+            }
+          },
+          {
+            "id": "http://127.0.0.1:8080/course/view.php?id=2",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/lms/course",
+              "name": {
+                "en": "Kurs-1"
+              },
+              "description": {
+                "en": ""
+              },
+              "extensions": {
+                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
+              }
+            }
+          }
+        ],
+        "category": [
+          {
+            "id": "http://moodle.org",
+            "definition": {
+              "type": "http://id.tincanapi.com/activitytype/source",
+              "name": {
+                "en": "Moodle"
+              },
+              "description": {
+                "en": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+```
 
 '\core\event\notification_sent' => 'core\notification_sent',
 
