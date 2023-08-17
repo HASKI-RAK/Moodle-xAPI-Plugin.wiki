@@ -1359,7 +1359,7 @@ This event functions normal if a 1 to 1 private message gets deleted. But if a g
   },
 ```
 
-### Admin created an assignment
+### Admin created an assignment/lesson
 '\core\event\grade_item_created' => 'core\grade_item_created',
 ```
 {
@@ -1452,7 +1452,7 @@ This event functions normal if a 1 to 1 private message gets deleted. But if a g
   },
 ```
 
-### Admin updated an Assignment
+### Admin updated an Assignment/Lesson
 '\core\event\grade_item_updated' => 'core\grade_item_updated',
 ```
 {
