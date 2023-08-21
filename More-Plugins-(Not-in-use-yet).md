@@ -67,3 +67,8 @@
 (https://moodle.org/plugins/local_usertours)
 '\tool_usertours\event\tour_ended' => 'tool_usertours\tour_ended',
 '\tool_usertours\event\tour_started' => 'tool_usertours\tour_started',
+
+# // Wooclap. Plugin not in use
+(https://moodle.org/plugins/mod_wooclap) 
+'\mod_wooclap\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
+'\mod_wooclap\event\course_module_viewed' => 'all\course_module_viewed',
