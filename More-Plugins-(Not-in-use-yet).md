@@ -22,3 +22,9 @@
 '\mod_bigbluebuttonbn\event\recording_unpublished' => 'mod_bigbluebuttonbn\recording_unpublished',
 '\mod_bigbluebuttonbn\event\recording_viewed' => 'mod_bigbluebuttonbn\recording_viewed',
 
+# // Checklist. Plugin not in use
+(https://moodle.org/plugins/mod_checklist)
+'\mod_checklist\event\checklist_completed' => 'mod_checklist\checklist_completed',
+'\mod_checklist\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
+'\mod_checklist\event\course_module_viewed' => 'mod_checklist\course_module_viewed',
+'\mod_checklist\event\student_checks_updated' => 'mod_checklist\student_checks_updated',
