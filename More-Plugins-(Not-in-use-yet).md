@@ -28,3 +28,9 @@
 '\mod_checklist\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 '\mod_checklist\event\course_module_viewed' => 'mod_checklist\course_module_viewed',
 '\mod_checklist\event\student_checks_updated' => 'mod_checklist\student_checks_updated',
+
+# // Choice group. Plugin not in use
+(https://moodle.org/plugins/mod_choicegroup)
+'\mod_choicegroup\event\choice_removed' => 'mod_choicegroup\choice_removed',
+'\mod_choicegroup\event\choice_updated' => 'mod_choicegroup\choice_updated',
+'\mod_choicegroup\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
