@@ -4986,17 +4986,16 @@ User can only update their submission before submitting it.
 ```
 
   
-# // Attendance. 
-
-### Plugin not in use yet / Maybe later (https://moodle.org/plugins/mod_attendance) 
+# // Attendance. Plugin not in use
+(https://moodle.org/plugins/mod_attendance) 
 '\mod_attendance\event\attendance_taken_by_student' => 'mod_attendance\attendance_taken_by_student',
 '\mod_attendance\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 '\mod_attendance\event\session_report_viewed' => 'mod_attendance\session_report_viewed',
 
   
 
-# // Bigbluebutton. 
-### Plugin not in use yet / Maybe later (https://moodle.org/plugins/mod_bigbluebuttonbn)
+# // Bigbluebutton. Plugin not in use 
+(https://moodle.org/plugins/mod_bigbluebuttonbn)
 '\mod_bigbluebuttonbn\event\activity_viewed' => 'mod_bigbluebuttonbn\activity_viewed',
 '\mod_bigbluebuttonbn\event\activity_management_viewed' => 'mod_bigbluebuttonbn\activity_management_viewed',
 '\mod_bigbluebuttonbn\event\live_session_event' => 'mod_bigbluebuttonbn\live_session',
@@ -12128,7 +12127,7 @@ User clicked on "No" in the dialog "Do you want to start at the last page you sa
 ```
 
 
-// Lti.
+# // Lti.
 
 ### User viewed instance-list of lti activity in a course
 '\mod_lti\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
@@ -12417,7 +12416,7 @@ I could not find the path how to find the list view, only the direct moodle url 
 ```
 
 
-# // Quesionnaire. Plugin not in use.
+# // Questionnaire. Plugin not in use.
 (https://moodle.org/plugins/mod_questionnaire) 
 '\mod_questionnaire\event\all_responses_viewed' => 'mod_questionnaire\all_responses_viewed',
 '\mod_questionnaire\event\attempt_resumed' => 'mod_questionnaire\attempt_resumed',
@@ -12429,7 +12428,7 @@ I could not find the path how to find the list view, only the direct moodle url 
 
   
 
-// Quiz.
+# // Quiz.
 
 ### User did not submit his quiz answers
 '\mod_quiz\event\attempt_abandoned' => 'mod_quiz\attempt_submitted\handler',
@@ -13481,7 +13480,7 @@ Every File that does not have a moodle activity to represent it, will be treated
 '\mod_scheduler\event\booking_removed' => 'mod_scheduler\booking_removed',
 
   
-// Scorm.
+# // Scorm.
 
 '\mod_scorm\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 I could not find the path how to find the list view, only the direct moodle url (with the help of moodle github code search) Moodle-Url = (http://localhost/mod/scorm/index.php?id=2) (courseId = 2)
