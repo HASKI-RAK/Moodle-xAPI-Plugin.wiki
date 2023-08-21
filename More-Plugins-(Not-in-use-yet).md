@@ -41,3 +41,7 @@
 '\mod_facetoface\event\course_module_viewed' => 'mod_facetoface\course_module_viewed',
 '\mod_facetoface\event\signup_success' => 'mod_facetoface\signup_success',
 '\mod_facetoface\event\take_attendance' => 'mod_facetoface\take_attendance',
+
+# // Group choice. Plugin not in use
+(https://moodle.org/plugins/mod_choicegroup)
+'\mod_choicegroup\event\course_module_viewed' => 'all\course_module_viewed',
