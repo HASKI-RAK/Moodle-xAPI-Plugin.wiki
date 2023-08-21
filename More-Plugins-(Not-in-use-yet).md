@@ -55,3 +55,10 @@
 '\mod_questionnaire\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
 '\mod_questionnaire\event\course_module_viewed' => 'mod_questionnaire\course_module_viewed',
 '\mod_questionnaire\event\response_viewed' => 'mod_questionnaire\response_viewed',
+
+# // Scheduler. Plugin not in use.
+(https://moodle.org/plugins/mod_scheduler)
+'\mod_scheduler\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
+'\mod_scheduler\event\booking_added' => 'mod_scheduler\booking_added',
+'\mod_scheduler\event\booking_form_viewed' => 'mod_scheduler\booking_form_viewed',
+'\mod_scheduler\event\booking_removed' => 'mod_scheduler\booking_removed',
