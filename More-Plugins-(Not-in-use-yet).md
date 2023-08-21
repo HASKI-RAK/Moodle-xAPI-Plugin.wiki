@@ -34,3 +34,10 @@
 '\mod_choicegroup\event\choice_removed' => 'mod_choicegroup\choice_removed',
 '\mod_choicegroup\event\choice_updated' => 'mod_choicegroup\choice_updated',
 '\mod_choicegroup\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
+
+# // Facetoface. Plugin not in use
+(https://moodle.org/plugins/mod_facetoface)
+'\mod_facetoface\event\cancel_booking' => 'mod_facetoface\cancel_booking',
+'\mod_facetoface\event\course_module_viewed' => 'mod_facetoface\course_module_viewed',
+'\mod_facetoface\event\signup_success' => 'mod_facetoface\signup_success',
+'\mod_facetoface\event\take_attendance' => 'mod_facetoface\take_attendance',
