@@ -45,3 +45,13 @@
 # // Group choice. Plugin not in use
 (https://moodle.org/plugins/mod_choicegroup)
 '\mod_choicegroup\event\course_module_viewed' => 'all\course_module_viewed',
+
+# // Questionnaire. Plugin not in use.
+(https://moodle.org/plugins/mod_questionnaire) 
+'\mod_questionnaire\event\all_responses_viewed' => 'mod_questionnaire\all_responses_viewed',
+'\mod_questionnaire\event\attempt_resumed' => 'mod_questionnaire\attempt_resumed',
+'\mod_questionnaire\event\attempt_saved' => 'mod_questionnaire\attempt_saved',
+'\mod_questionnaire\event\attempt_submitted' => 'mod_questionnaire\attempt_submitted',
+'\mod_questionnaire\event\course_module_instance_list_viewed' => 'all\course_module_instance_list_viewed',
+'\mod_questionnaire\event\course_module_viewed' => 'mod_questionnaire\course_module_viewed',
+'\mod_questionnaire\event\response_viewed' => 'mod_questionnaire\response_viewed',
