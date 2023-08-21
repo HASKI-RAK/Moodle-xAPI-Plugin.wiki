@@ -62,3 +62,8 @@
 '\mod_scheduler\event\booking_added' => 'mod_scheduler\booking_added',
 '\mod_scheduler\event\booking_form_viewed' => 'mod_scheduler\booking_form_viewed',
 '\mod_scheduler\event\booking_removed' => 'mod_scheduler\booking_removed',
+
+# // Tool user tours. Plugin not in use
+(https://moodle.org/plugins/local_usertours)
+'\tool_usertours\event\tour_ended' => 'tool_usertours\tour_ended',
+'\tool_usertours\event\tour_started' => 'tool_usertours\tour_started',
