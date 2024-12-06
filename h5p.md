@@ -294,103 +294,84 @@ The key-differenz here ist that the specific report has the attemptid in the obj
 ```
 {
     "actor": {
-      "name": "Dimitri Bigler",
       "account": {
-        "homePage": "http://127.0.0.1:8080",
-        "userId": "7"
+        "homePage": "http://fakedomain.com",
+        "name": "52"
       }
     },
     "verb": {
-      "id": "http://activitystrea.ms/schema/1.0/receive",
+      "id": "https://wiki.haski.app/variables/xapi.answered",
       "display": {
-        "en": "received"
+        "en": "answered"
       }
     },
     "object": {
-      "id": "http://127.0.0.1:8080/mod/h5pactivity/grade.php?id=10&user=7",
+      "id": "http://fakedomain.com/mod/h5pactivity/grade.php?id=10&user=52",
       "definition": {
-        "type": "http://www.tincanapi.co.uk/activitytypes/grade_classification",
-        "interactionType": "fill-in",
         "name": {
           "en": "statement for Adapter - leicht 1"
         },
-        "description": {
-          "en": "the statement of the h5p activity"
-        }
+        "type": "http://www.tincanapi.co.uk/activitytypes/grade_classification",
+        "interactionType": "fill-in"
       }
     },
-    "timestamp": "2023-08-14T14:43:52+01:00",
+    "result": {
+      "score": {
+        "raw": 17,
+        "max": 19,
+        "scaled": 0.89473999999999998
+      },
+      "duration": "PT1M29S",
+      "completion": true,
+      "success": false
+    },
     "context": {
       "platform": "Moodle",
       "language": "en",
       "extensions": {
-        "http://lrs.learninglocker.net/define/extensions/info": {
-          "http://moodle.org": "4.0.4 (Build: 20220912)",
-          "https://github.com/xAPI-vle/moodle-logstore_xapi": "",
-          "event_name": "\\mod_h5pactivity\\event\\statement_received",
+        "https://wiki.haski.app/": {
+          "domain": "http://fakedomain.com",
+          "domain_version": "4.0.4 (Build: 20220912)",
+          "github": "https://github.com/HASKI-RAK",
           "event_function": "\\src\\transformer\\events\\mod_h5pactivity\\statement_received"
         }
       },
       "contextActivities": {
-        "grouping": [
+        "parent": [
           {
-            "id": "http://127.0.0.1:8080",
+            "id": "http://fakedomain.com/course/view.php?id=2",
             "definition": {
-              "type": "http://id.tincanapi.com/activitytype/lms",
-              "name": {
-                "en": "New Site"
-              },
-              "description": {
-                "en": "description of the site: Moodle powered by Bitnami"
-              }
-            }
-          },
-          {
-            "id": "http://127.0.0.1:8080/course/view.php?id=2",
-            "definition": {
-              "type": "http://id.tincanapi.com/activitytype/lms/course",
               "name": {
                 "en": "Kurs-1"
               },
-              "description": {
-                "en": ""
-              },
-              "extensions": {
-                "https://w3id.org/learning-analytics/learning-management-system/external-id": ""
-              }
+              "type": "http://id.tincanapi.com/activitytype/lms/course"
             }
           },
           {
-            "id": "http://127.0.0.1:8080/mod/h5pactivity/view.php?id=10",
+            "id": "http://fakedomain.com/mod/h5pactivity/view.php?id=10",
             "definition": {
-              "type": "https://h5p.org/x-api/h5p-local-content-id",
               "name": {
                 "en": "Adapter - leicht 1"
               },
-              "description": {
-                "en": "the module h5pactivity of the course"
-              }
+              "type": "https://h5p.org/x-api/h5p-local-content-id"
             }
           }
         ],
-        "category": [
+        "grouping": [
           {
-            "id": "http://moodle.org",
+            "id": "http://fakedomain.com",
             "definition": {
-              "type": "http://id.tincanapi.com/activitytype/source",
               "name": {
-                "en": "Moodle"
+                "en": "HS-KE"
               },
-              "description": {
-                "en": ""
-              }
+              "type": "http://id.tincanapi.com/activitytype/lms"
             }
           }
         ]
       }
-    }
+    },
+    "timestamp": "2024-12-06T13:19:11+00:00"
   },
-  {
 ```
 
   
